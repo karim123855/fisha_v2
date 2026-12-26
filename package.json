@@ -1,0 +1,13 @@
+{
+  "name": "fisha-v2-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:mobile": "node scripts/build-mobile.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/cli": "7.4.3",
+    "@capacitor/core": "7.4.3"
+  }
+}

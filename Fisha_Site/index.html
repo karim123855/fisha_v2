@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0EA5E9" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <title>مبادرة فيشا بنا — التطبيق المجتمعي والخدمي</title>
+
+  <!-- Arabic Fonts: Cairo & IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <!-- Decorative Ambient Background Blobs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-sky"></div>
+    <div class="blob blob-emerald"></div>
+    <div class="blob blob-soft"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Top Glass App Bar -->
+    <header class="top-bar glass-surface">
+      <div class="brand-group">
+        <div class="header-logo-plain" id="headerLogo" title="شعار المبادرة">
+          <img id="headerLogoImg" src="./assets/logo.png" alt="شعار المبادرة" />
+          <span id="headerLogoFallback" class="hidden">ف</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-admin-btn hidden" id="headerAdminBtn" type="button">
+          <i data-lucide="shield-check"></i>
+          <span>لوحة الإدارة</span>
+        </button>
+        <button class="icon-btn" id="authBtn" aria-label="تسجيل الدخول" title="تسجيل الدخول">
+          <i data-lucide="user"></i>
+        </button>
+        <button class="icon-btn logout-btn hidden" id="headerLogoutBtn" type="button" aria-label="تسجيل الخروج"
+          title="تسجيل الخروج">
+          <i data-lucide="log-out"></i>
+        </button>
+        <button class="icon-btn" id="notifBellBtn" aria-label="الإشعارات" title="الإشعارات والتنبيهات">
+          <i data-lucide="bell"></i>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content" id="mainContent">
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="tab-home" class="tab-view active" aria-label="الرئيسية">
+        <!-- Site Announcement Bar (from Supabase site_announcements) -->
+        <div class="glass-card announcement-banner hidden" id="homeAnnouncementBar" role="status">
+          <div class="announcement-icon"><i data-lucide="megaphone"></i></div>
+          <div class="announcement-content">
+            <span class="announcement-badge">تنبيه هام</span>
+            <p id="homeAnnouncementText"></p>
+          </div>
+        </div>
+
+        <!-- Dynamic Event Banner -->
+        <div class="glass-card event-banner" id="dynamicEventBanner">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Clock, Date & Next Prayer Countdown Card -->
+        <div class="glass-card hero-clock-card">
+          <div class="clock-top-row">
+            <div>
+              <div class="live-time" id="liveClock">--:--:--</div>
+              <div class="dates-row">
+                <span id="hijriDate" class="date-pill">--</span>
+                <span id="gregorianDate" class="date-pill secondary">--</span>
+              </div>
+            </div>
+            <div class="next-prayer-box">
+              <span class="next-label">الصلاة القادمة</span>
+              <strong id="nextPrayerName" class="next-name">--</strong>
+              <span id="nextPrayerCountdown" class="countdown-badge">--:--:--</span>
+            </div>
+          </div>
+
+          <div class="mini-prayer-strip" id="miniPrayerStrip">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Quick Actions Grid -->
+        <div class="section-header">
+          <h2>الوصول السريع</h2>
+          <span class="section-hint">أهم خدمات القرية</span>
+        </div>
+
+        <div class="quick-grid">
+          <button class="glass-card quick-tile tile-danger" data-nav="health" data-sub="ambulance">
+            <div class="tile-icon"><i data-lucide="ambulance"></i></div>
+            <span>طلب إسعاف</span>
+            <small id="homeAmbulanceBadge" class="status-mini">جاري التحميل...</small>
+          </button>
+
+          <button class="glass-card quick-tile tile-emerald" data-nav="prayers" data-sub="adhkar">
+            <div class="tile-icon"><i data-lucide="book-open-check"></i></div>
+            <span>الأذكار والتسبيح</span>
+            <small>عدّاد تفاعلي</small>
+          </button>
+
+          <button class="glass-card quick-tile tile-amber" data-nav="services" data-sub="fares">
+            <div class="tile-icon"><i data-lucide="bus"></i></div>
+            <span>تعريفة الأجرة</span>
+            <small>المنصورة • أجا • سندوب</small>
+          </button>
+
+          <button class="glass-card quick-tile tile-sky" data-nav="health" data-sub="blood">
+            <div class="tile-icon"><i data-lucide="droplet"></i></div>
+            <span>فصائل الدم</span>
+            <small>دليل المتبرعين</small>
+          </button>
+        </div>
+
+        <!-- Official Emergency Footer Notice -->
+        <div class="glass-card emergency-strip">
+          <div class="emergency-strip-info">
+            <i data-lucide="shield-alert"></i>
+            <div>
+              <strong>تنبيه الطوارئ الرسمي</strong>
+              <p>في الحالات الحرجة، الرقم الرسمي للإسعاف هو المرجع الأول</p>
+            </div>
+          </div>
+          <a href="tel:123" class="btn-emergency-call">
+            <i data-lucide="phone-call"></i>
+            123
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PRAYERS & ADHKAR ==================== -->
+      <section id="tab-prayers" class="tab-view" aria-label="الأذكار والصلاة">
+        <!-- Sub-navigation pills -->
+        <div class="segmented-control glass-surface">
+          <button class="seg-btn active" data-subtab="prayers-times">مواقيت الصلاة</button>
+          <button class="seg-btn" data-subtab="prayers-adhkar">الأذكار والتسبيح</button>
+        </div>
+
+        <!-- Sub-tab: Prayer Times -->
+        <div id="sub-prayers-times" class="subtab-view active">
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3><i data-lucide="clock"></i> جدول المواقيت اليومي</h3>
+              <button class="btn-outline-sm" id="enableNotifBtn">
+                <i data-lucide="bell-ring"></i> تفعيل الإشعارات
+              </button>
+            </div>
+            <p class="helper-text">تعمل المواقيت والإشعارات محليًا بدون إنترنت. يمكنك ضبط الدقائق لتطابق مساجد القرية.
+            </p>
+
+            <div class="prayer-list" id="prayerTimesList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Village Mosque Offset & Post-Prayer Adhkar Setting -->
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3><i data-lucide="sliders"></i> ضبط التوقيت والتذكير</h3>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>تعديل دقائق المسجد</strong>
+                <p class="helper-text">تقديم أو تأخير الأذان بالدقائق</p>
+              </div>
+              <div class="stepper">
+                <button type="button" id="offsetMinus">-</button>
+                <span id="prayerOffsetVal">0 د</span>
+                <button type="button" id="offsetPlus">+</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>تذكير أذكار ما بعد الصلاة</strong>
+                <p class="helper-text">إشعار تلقائي بعد الأذان بـ 15 دقيقة</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="postPrayerNotifToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <button class="btn-soft-sky full-width" id="testAdhkarNotifBtn">
+              <i data-lucide="sparkles"></i> تجربة إشعار أذكار ما بعد الصلاة
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Adhkar & Tasbeeh -->
+        <div id="sub-prayers-adhkar" class="subtab-view">
+          <div class="category-chips" id="adhkarCategoryChips">
+            <button class="chip active" data-cat="after_prayer">أذكار بعد الصلاة</button>
+            <button class="chip" data-cat="morning">أذكار الصباح</button>
+            <button class="chip" data-cat="evening">أذكار المساء</button>
+            <button class="chip" data-cat="duas">أدعية مختارة</button>
+          </div>
+
+          <div class="adhkar-list" id="adhkarList">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: HEALTH & EMERGENCY ==================== -->
+      <section id="tab-health" class="tab-view" aria-label="الصحة والطوارئ">
+        <div class="segmented-control glass-surface scrollable-seg">
+          <button class="seg-btn active" data-subtab="health-ambulance">الإسعاف</button>
+          <button class="seg-btn" data-subtab="health-blood">فصائل الدم</button>
+          <button class="seg-btn" data-subtab="health-pharmacies">الصيدليات</button>
+        </div>
+
+        <!-- Sub-tab: Ambulance -->
+        <div id="sub-health-ambulance" class="subtab-view active">
+          <div class="glass-card ambulance-hero" id="ambulanceCard">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="glass-card emergency-official-card">
+            <div class="official-badge">الطوارئ الرسمية</div>
+            <h3>الإسعاف المركزي الموحد</h3>
+            <p>متاح على مدار 24 ساعة للحالات الحرجة والطوارئ الطبية</p>
+            <a href="tel:123" class="btn-danger-lg">
+              <i data-lucide="phone-call"></i> اتصال فوري بـ 123
+            </a>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Blood Donors -->
+        <div id="sub-health-blood" class="subtab-view">
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3><i data-lucide="droplet"></i> كشوفات فصائل الدم</h3>
+            </div>
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="bloodSearchInput" placeholder="ابحث بالاسم..." />
+            </div>
+            <div class="blood-filter-grid" id="bloodFilterGrid">
+              <button class="blood-chip active" data-blood="ALL">الكل</button>
+              <button class="blood-chip" data-blood="A+">A+</button>
+              <button class="blood-chip" data-blood="A-">A-</button>
+              <button class="blood-chip" data-blood="B+">B+</button>
+              <button class="blood-chip" data-blood="B-">B-</button>
+              <button class="blood-chip" data-blood="O+">O+</button>
+              <button class="blood-chip" data-blood="O-">O-</button>
+              <button class="blood-chip" data-blood="AB+">AB+</button>
+              <button class="blood-chip" data-blood="AB-">AB-</button>
+            </div>
+            <div class="donors-list" id="bloodDonorsList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Pharmacies -->
+        <div id="sub-health-pharmacies" class="subtab-view">
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3><i data-lucide="pill"></i> دليل صيدليات القرية</h3>
+            </div>
+            <div class="pharmacies-list" id="pharmaciesList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: VILLAGE SERVICES ==================== -->
+      <section id="tab-services" class="tab-view" aria-label="خدمات البلد">
+        <div class="segmented-control glass-surface">
+          <button class="seg-btn active" data-subtab="services-fares">الأجرة</button>
+          <button class="seg-btn" data-subtab="services-workers">العمالة والمهن</button>
+        </div>
+
+        <!-- Sub-tab: Fares -->
+        <div id="sub-services-fares" class="subtab-view active">
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3><i data-lucide="bus"></i> تعريفة المواصلات الرسمية</h3>
+            </div>
+            <p class="helper-text">آخر تعديلات الأجرة المعتمدة من قرية فيشا بنا</p>
+
+            <div class="fares-table-wrap">
+              <table class="fares-table">
+                <thead>
+                  <tr>
+                    <th>من</th>
+                    <th>إلى</th>
+                    <th>السعر</th>
+                  </tr>
+                </thead>
+                <tbody id="faresTableBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="last-updated-bar">
+              <i data-lucide="history"></i>
+              <span>آخر تحديث: <strong id="faresLastUpdated">--</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Workers Directory -->
+        <div id="sub-services-workers" class="subtab-view">
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3><i data-lucide="wrench"></i> دليل العمالة والمهن</h3>
+            </div>
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="workerSearchInput" placeholder="ابحث بالاسم أو المهنة..." />
+            </div>
+            <div class="category-chips" id="workerCategoryChips">
+              <button class="chip active" data-cat="ALL">الكل</button>
+              <button class="chip" data-cat="سباك">سباك</button>
+              <button class="chip" data-cat="كهربائي">كهربائي</button>
+              <button class="chip" data-cat="نقاش">نقاش</button>
+              <button class="chip" data-cat="نجار">نجار</button>
+              <button class="chip" data-cat="سائق توك توك">توك توك</button>
+              <button class="chip" data-cat="سائق ميكروباص">ميكروباص</button>
+            </div>
+            <div class="workers-list" id="workersList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: INITIATIVE / MORE ==================== -->
+      <section id="tab-more" class="tab-view" aria-label="المبادرة والمزيد">
+        <!-- About Initiative Banner -->
+        <div class="glass-card about-hero-card">
+          <div class="logo-avatar lg">
+            <img id="aboutLogoImg" src="./assets/logo.png" alt="شعار المبادرة" />
+            <span id="aboutLogoFallback" class="hidden">ف</span>
+          </div>
+          <h2 id="aboutInitiativeName">مبادرة فيشا بنا</h2>
+          <p id="aboutUsText" class="about-text"></p>
+        </div>
+
+        <!-- Ways to Donate to the Initiative -->
+        <div class="glass-card">
+          <div class="card-title-row">
+            <h3><i data-lucide="wallet"></i> طرق التبرع للمبادرة</h3>
+          </div>
+          <p class="helper-text">ساهم في دعم العيادات الخيرية، الإسعاف، وأنشطة الخير بالقرية.</p>
+
+          <div class="payment-method-box">
+            <div class="pm-info">
+              <span class="pm-badge vf">فودافون كاش</span>
+              <strong id="vfCashNumber" dir="ltr"></strong>
+            </div>
+            <button class="btn-copy" data-copy-target="vfCashNumber">
+              <i data-lucide="copy"></i> نسخ
+            </button>
+          </div>
+
+          <div class="payment-method-box">
+            <div class="pm-info">
+              <span class="pm-badge ip">إنستاباي (InstaPay)</span>
+              <strong id="instaPayHandle" dir="ltr"></strong>
+            </div>
+            <button class="btn-copy" data-copy-target="instaPayHandle">
+              <i data-lucide="copy"></i> نسخ
+            </button>
+          </div>
+
+          <a id="receiptWhatsappLink" href="#" target="_blank" rel="noopener" class="btn-soft-emerald full-width">
+            <i data-lucide="message-circle"></i> إرسال صورة إيصال التحويل عبر واتساب
+          </a>
+        </div>
+
+        <!-- Contact Us -->
+        <div class="glass-card">
+          <div class="card-title-row">
+            <h3><i data-lucide="headset"></i> تواصل معنا</h3>
+          </div>
+          <div class="contact-actions-row">
+            <a id="contactCallBtn" class="contact-pill sky">
+              <i data-lucide="phone"></i> اتصال
+            </a>
+            <a id="contactWaBtn" target="_blank" rel="noopener"
+              class="contact-pill emerald">
+              <i data-lucide="message-circle"></i> واتساب
+            </a>
+            <a id="contactFbBtn" href="https://facebook.com" target="_blank" rel="noopener" class="contact-pill blue">
+              <i data-lucide="share-2"></i> فيسبوك
+            </a>
+          </div>
+
+          <form id="contactReportForm" class="app-form mt-12">
+            <div class="form-group">
+              <label for="msgType">نوع الرسالة</label>
+              <select id="msgType">
+                <option value="suggestion">اقتراح لتطوير التطبيق</option>
+                <option value="report">بلاغ عن خطأ (أجرة / رقم / صيدلية)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="msgSender">الاسم</label>
+              <input type="text" id="msgSender" placeholder="اسمك الكريم" required />
+            </div>
+            <div class="form-group">
+              <label for="msgPhone">رقم الهاتف</label>
+              <input type="tel" id="msgPhone" placeholder="010xxxxxxxx" required />
+            </div>
+            <div class="form-group">
+              <label for="msgBody">التفاصيل</label>
+              <textarea id="msgBody" rows="2" placeholder="اكتب رسالتك هنا..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <i data-lucide="send"></i> إرسال للإدارة
+            </button>
+          </form>
+        </div>
+
+        <!-- Account Status Card -->
+        <div class="glass-card account-card" id="accountStatusCard">
+          <div class="account-card-info">
+            <i data-lucide="user-circle"></i>
+            <div>
+              <strong id="accountStatusTitle">دخول المشرفين</strong>
+              <p class="helper-text" id="accountStatusSub">تسجيل الدخول مخصص للمشرفين فقط — لا تحتاج للتسجيل إذا كنت
+                مستخدمًا عاديًا</p>
+            </div>
+          </div>
+          <div class="account-card-actions">
+            <span class="role-badge hidden" id="accountRoleBadge">user</span>
+            <button class="btn-soft-sky" id="accountLoginBtn">دخول</button>
+            <button class="btn-outline-sm hidden" id="accountLogoutBtn">خروج</button>
+          </div>
+        </div>
+
+        <!-- Admin Panel Trigger (Admin Only) -->
+        <div class="glass-card admin-entry-card hidden" id="adminEntryCard">
+          <div class="admin-entry-info">
+            <i data-lucide="shield-check"></i>
+            <div>
+              <strong>لوحة الإدارة</strong>
+              <p class="helper-text">إدارة الأجرة، الإعلانات، وحالة الإسعاف</p>
+            </div>
+          </div>
+          <button class="btn-outline-sm" id="openAdminModalBtn">فتح اللوحة</button>
+        </div>
+
+        <p class="disclaimer-footer">
+          تطبيق قرية فيشا بنا أداة مجتمعية مساعدة للتواصل؛ في الحالات الحرجة يُرجى الاتصال برقم الطوارئ
+          الرسمي <strong>123</strong>.
+        </p>
+      </section>
+
+      <!-- ==================== TAB 6: ADMIN DASHBOARD ==================== -->
+      <section id="tab-admin" class="tab-view" aria-label="لوحة الإدارة">
+        <div class="glass-card admin-page-header">
+          <div>
+            <h2><i data-lucide="shield-check"></i> لوحة الإدارة</h2>
+            <p class="helper-text">إدارة الأجرة، الإعلانات، وحالة الإسعاف</p>
+          </div>
+          <button type="button" class="btn-outline-sm logout-pill-btn" id="adminLogoutBtn">
+            <i data-lucide="log-out"></i> خروج
+          </button>
+        </div>
+
+        <div class="segmented-control admin-tabs scrollable-seg" id="adminTabs">
+          <button type="button" class="seg-btn active" data-admintab="fares">الأجرة</button>
+          <button type="button" class="seg-btn" data-admintab="announcements">الإعلانات</button>
+          <button type="button" class="seg-btn" data-admintab="ambulance">الإسعاف</button>
+        </div>
+
+        <!-- Admin Tab: Fares (3 fields: من، إلى، السعر) -->
+        <div id="adminTab-fares" class="admin-tab-pane active">
+          <form id="adminFareForm" class="glass-card admin-crud-form">
+            <h4 id="adminFareFormTitle">إضافة خط / أجرة جديدة</h4>
+            <div class="admin-crud-grid">
+              <input type="text" id="adminFareFrom" placeholder="من (مثلاً: فيشا بنا)" required />
+              <input type="text" id="adminFareTo" placeholder="إلى (مثلاً: المنصورة)" required />
+              <input type="text" id="adminFarePrice" placeholder="السعر (مثلاً: 15 جنيه)" required />
+            </div>
+            <div class="admin-form-btns">
+              <button type="submit" class="btn-primary" id="adminFareSubmitBtn">إضافة أجرة</button>
+              <button type="button" class="btn-outline-sm hidden" id="adminFareCancelBtn">إلغاء التعديل</button>
+            </div>
+          </form>
+          <div id="adminFaresCrudList" class="admin-crud-list"></div>
+        </div>
+
+        <!-- Admin Tab: Site Announcements -->
+        <div id="adminTab-announcements" class="admin-tab-pane hidden">
+          <form id="adminAnnouncementForm" class="glass-card admin-crud-form">
+            <h4>شريط الإعلان في الصفحة الرئيسية</h4>
+            <div class="form-group">
+              <label for="adminAnnouncementText">النص الإعلاني</label>
+              <textarea id="adminAnnouncementText" rows="3"
+                placeholder="مثلاً: موعد صلاة العيد، انقطاع مياه، قافلة طبية..."></textarea>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>تفعيل الإعلان في الرئيسية</strong>
+                <p class="helper-text">إظهار أو إخفاء الإعلان لجميع المستخدمين</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="adminAnnouncementActive" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary full-width mt-12" id="adminAnnouncementSaveBtn">
+              <i data-lucide="save"></i> حفظ الإعلان
+            </button>
+          </form>
+        </div>
+
+        <!-- Admin Tab: Ambulance Status -->
+        <div id="adminTab-ambulance" class="admin-tab-pane hidden">
+          <form id="adminAmbulanceForm" class="glass-card admin-crud-form">
+            <h4>التحكم في حالة الإسعاف</h4>
+
+            <div class="setting-row">
+              <div>
+                <strong id="adminAmbulanceToggleLabel">الإسعاف متاحة الآن</strong>
+                <p class="helper-text">تبديل الحالة بين متاحة وغير متاحة</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="adminAmbulanceAvailable" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="form-group mt-12">
+              <label for="adminAmbulanceNote">ملاحظة (اختياري)</label>
+              <input type="text" id="adminAmbulanceNote" placeholder="مثلاً: في مشوار بالمنصورة أو رقم تليفون بديل" />
+            </div>
+
+            <button type="submit" class="btn-primary full-width mt-12" id="adminAmbulanceSaveBtn">
+              <i data-lucide="save"></i> حفظ الحالة
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Glass Bottom Navigation -->
+    <nav class="bottom-nav glass-surface" aria-label="التنقل الرئيسي">
+      <button class="nav-item active" data-tab="home">
+        <i data-lucide="home"></i>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-item" data-tab="prayers">
+        <i data-lucide="moon-star"></i>
+        <span>الصلاة</span>
+      </button>
+      <button class="nav-item" data-tab="health">
+        <i data-lucide="heart-pulse"></i>
+        <span>الطوارئ</span>
+      </button>
+      <button class="nav-item" data-tab="services">
+        <i data-lucide="layout-grid"></i>
+        <span>الخدمات</span>
+      </button>
+      <button class="nav-item" data-tab="more">
+        <i data-lucide="sparkles"></i>
+        <span>المبادرة</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Notifications Modal -->
+  <div class="modal-overlay hidden" id="notificationsModal" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3><i data-lucide="bell"></i> مركز الإشعارات</h3>
+        <button class="close-modal" data-close="notificationsModal"><i data-lucide="x"></i></button>
+      </div>
+      <div id="notificationsList" class="notifications-list"></div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay hidden" id="loginModal" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3><i data-lucide="log-in"></i> تسجيل دخول المشرفين</h3>
+        <button class="close-modal" data-close="loginModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="login-admin-notice" role="note">
+        <i data-lucide="info"></i>
+        <span>تسجيل الدخول مخصص للمشرفين (الأدمن) فقط. إذا لم تكن مشرفًا فلا تحتاج لتسجيل الدخول، يمكنك تصفح جميع
+          الخدمات مباشرة.</span>
+      </div>
+      <form id="loginForm" class="stack-form">
+        <div class="form-group">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input type="email" id="loginEmail" placeholder="example@domain.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <p class="form-error hidden" id="loginError"></p>
+        <button type="submit" class="btn-primary full-width" id="loginSubmitBtn">
+          <i data-lucide="log-in"></i> دخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/supabaseClient.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+
+</html>
